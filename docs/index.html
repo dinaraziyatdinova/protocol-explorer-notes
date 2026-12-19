@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Учебный сайт о сетевых протоколах. Каталог из 39 тем, карта связей и пошаговый разбор сетевого обмена.">
+  <title>Сетевые протоколы — как работает интернет</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span>Сетевые протоколы</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#catalog">Каталог</a>
+        <a href="#map">Карта связей</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="#glossary">Словарь</a>
+      </nav>
+      <a class="header-repo" href="https://github.com/dinaraziyatdinova/protocol-explorer-notes">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Учебный проект по сетям</p>
+        <h1 id="hero-title">Как работает <em>интернет</em></h1>
+        <p class="hero-lede">От подключения к Wi-Fi до загрузки страницы. Узнайте, что делает каждый протокол и как они работают вместе.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalog">Открыть каталог <span aria-hidden="true">↓</span></a>
+          <a class="text-action" href="#scenarios">Разобрать обмен <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="blueprint hero-figure">
+        <figcaption class="blueprint-caption"><span class="status-pip" aria-hidden="true"></span> Открытие страницы</figcaption>
+        <ol class="hero-trace">
+          <li><span class="trace-role">Клиент</span><strong>Браузер</strong></li>
+          <li><span class="trace-role">Имя → IP-адрес</span><a href="#protocol-dns">DNS</a></li>
+          <li><span class="trace-role">Соединение и защита</span><span class="protocol-pair"><a href="#protocol-tcp">TCP</a><span aria-hidden="true">+</span><a href="#protocol-tls">TLS</a></span></li>
+          <li><span class="trace-role">Запрос → ответ</span><a href="#protocol-https">HTTPS</a></li>
+        </ol>
+        <div class="blueprint-foot"><span>Пример с HTTP/1.1</span><a href="#scenarios" data-scenario="https">Пройти по шагам <span aria-hidden="true">→</span></a></div>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow"><span class="section-index">01</span> Справочник</p>
+          <h2 id="catalog-title">Каталог протоколов</h2>
+        </div>
+        <p>Откройте тему, чтобы увидеть назначение протокола, пример из учебной симуляции и связанные понятия.</p>
+      </div>
+      <div class="catalog-controls" hidden>
+        <div class="search-wrap">
+          <label for="topic-search">Поиск по каталогу</label>
+          <div class="search-field">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+            <input id="topic-search" type="search" placeholder="Например, DNS или маршрутизация" autocomplete="off">
+          </div>
+        </div>
+        <div class="filter-wrap">
+          <label for="group-filter">Раздел</label>
+          <select id="group-filter"><option value="">Все разделы</option></select>
+        </div>
+      </div>
+      <p class="result-count" id="result-count" role="status" hidden></p>
+      <div id="catalog-content"></div>
+      <noscript><p>Для интерактивного каталога нужен JavaScript. Все материалы также доступны в <a href="https://github.com/dinaraziyatdinova/protocol-explorer-notes">учебном блокноте</a>.</p></noscript>
+    </section>
+
+    <section class="map-section" id="map" aria-labelledby="map-title">
+      <div class="wrap section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="section-index">02</span> Взаимосвязи</p>
+            <h2 id="map-title">Карта связей</h2>
+          </div>
+          <p>У каждого этапа своя задача. Нажмите на протокол на схеме, чтобы открыть его в каталоге.</p>
+        </div>
+        <div class="map-board">
+          <div class="map-base">
+            <div class="map-stage"><span>Подключение</span><a href="#protocol-wifi">Wi-Fi</a><a href="#protocol-dhcp">DHCP</a></div>
+            <div class="map-stage"><span>Доставка</span><a href="#protocol-ip">IP</a></div>
+            <div class="map-stage"><span>Поиск узла</span><a href="#protocol-dns">DNS</a></div>
+          </div>
+          <div class="map-routes">
+            <div class="route">
+              <span class="route-label">Веб · HTTP/1.1 или HTTP/2</span>
+              <div class="route-flow"><a href="#protocol-tcp">TCP</a><span aria-hidden="true">→</span><a href="#protocol-tls">TLS</a><span aria-hidden="true">→</span><a href="#protocol-https">HTTPS</a></div>
+            </div>
+            <div class="route">
+              <span class="route-label">Веб · HTTP/3</span>
+              <div class="route-flow"><a href="#protocol-udp">UDP</a><span aria-hidden="true">→</span><a href="#protocol-quic">QUIC</a><span aria-hidden="true">→</span><a href="#protocol-https">HTTPS</a></div>
+            </div>
+            <div class="route">
+              <span class="route-label">Электронная почта</span>
+              <div class="route-flow"><a href="#protocol-dns">DNS MX</a><span aria-hidden="true">→</span><a href="#protocol-smtp">SMTP</a><span aria-hidden="true">→</span><span class="route-options"><a href="#protocol-imap">IMAP</a><span>/</span><a href="#protocol-pop3">POP3</a></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow"><span class="section-index">03</span> Сетевой обмен</p>
+          <h2 id="scenarios-title">Сценарии по шагам</h2>
+        </div>
+        <p>Проследите, кто кому отправляет данные и зачем нужен каждый этап.</p>
+      </div>
+      <div id="scenario-panel"></div>
+    </section>
+
+    <section class="section wrap" id="glossary" aria-labelledby="glossary-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow"><span class="section-index">04</span> Термины</p>
+          <h2 id="glossary-title">Словарь и самопроверка</h2>
+        </div>
+        <p>Уточните значение термина и проверьте, как он применяется в типичных ситуациях.</p>
+      </div>
+      <div class="study-columns">
+        <dl id="glossary-terms" class="glossary-terms"></dl>
+        <aside class="quiz">
+          <h3>Вопросы для самопроверки</h3>
+          <div id="quiz-questions"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Учебный проект по материалам <a href="https://protocol-explorer-alpha.vercel.app/">Protocol Explorer</a>.</p>
+      <div><a href="https://github.com/dinaraziyatdinova/protocol-explorer-notes">Блокнот на GitHub <span aria-hidden="true">↗</span></a><a href="#top">Наверх <span aria-hidden="true">↑</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>
